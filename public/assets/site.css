@@ -1,0 +1,29 @@
+/* subtle dark theme already used by your page */
+body { background:#111; color:#ddd; }
+a { color:#9fd1ff; }
+
+/* Ticker */
+.ticker { background:#f6f1cc; color:#222; border-top:1px solid #e2dca7; border-bottom:1px solid #e2dca7; overflow:hidden; white-space:nowrap; }
+.ticker__inner { display:inline-block; padding:8px 0; animation:scroll-x 30s linear infinite; }
+.ticker__item { display:inline-block; margin-right:40px; font-weight:600; }
+@keyframes scroll-x { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
+
+/* Ad strip & banners */
+.ad-strip { background:#e7eef7; border:1px dashed #8fb3d9; padding:.5rem; text-align:center; }
+.hero-banner { background:#222; border:1px solid #333; border-radius:10px; overflow:hidden; }
+.hero-banner img { width:100%; height:320px; object-fit:cover; }
+
+/* CTAs (left/right stacks) */
+.cta { background:#233a5e; border:1px solid #35517f; color:#fff; padding:16px; border-radius:10px; margin-bottom:12px; text-align:center; }
+.cta a { color:#fff; text-decoration:none; font-weight:600; }
+
+/* Section header band */
+.section-band { background:#f4c543; color:#111; font-weight:800; text-transform:uppercase; letter-spacing:.5px; padding:6px 10px; border-radius:6px; margin:24px 0 14px; }
+
+/* 3-column section */
+.section-3col .box { background:#1a1a1a; border:1px solid #333; border-radius:10px; padding:12px; height:100%; }
+.section-3col .box img { width:100%; height:220px; object-fit:cover; border-radius:8px; }
+.section-3col .see-more { display:inline-block; margin-top:.5rem; font-size:.9rem; }
+
+/* Lists */
+.bullet-list li { margin:.35rem 0; }
