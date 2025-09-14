@@ -1,4 +1,40 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/../lib/auth.php';
+require_once __DIR__ . '/../lib/helpers.php';
+
+session_boot();
+
+$error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+    if (attempt_login($username, $password)) {
+        header('Location: /admin/');
+        exit;
+    }
+    $error = 'Invalid credentials';
+}
+?><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body class="login">
+  <form class="login-form" method="post">
+    <h1>Admin Login</h1>
+    <?php if ($error): ?><div class="error"><?= e($error) ?></div><?php endif; ?>
+    <label>Username<input type="text" name="username" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <button type="submit">Login</button>
+  </form>
+</body>
+</html>
+
+<?php
 require_once __DIR__.'/../app/config.php';
 require_once __DIR__.'/../app/db.php';
 require_once __DIR__.'/../app/helpers.php';
