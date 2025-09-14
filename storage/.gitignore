@@ -1,0 +1,4 @@
+app.sqlite
+uploads/*
+!uploads/.gitignore
+
